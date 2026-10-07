@@ -1,102 +1,221 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Harshil Dyavathi | Portfolio</title>
+<title>Harshil Dyavathi | AI &amp; ML Engineering Student Portfolio</title>
+<meta name="description" content="Portfolio of Harshil Dyavathi, an AI &amp; ML engineering student in Hyderabad building web apps, computer vision and embedded projects. Open to internships.">
+<meta name="author" content="Harshil Dyavathi">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Harshil Dyavathi | Portfolio">
+<meta property="og:description" content="AI &amp; ML engineering student building useful things with code. Open to internships.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' text-anchor='middle' fill='white'%3EHD%3C/text%3E%3C/svg%3E">
 <style>
-/* ===== Colour tokens: change here only. Defaults = high-contrast white aesthetic ===== */
-:root{--bg:#fff;--ink:#0a0a0a;--mute:#555;--line:#e2e2e2;--card:#f6f6f6;--wire:#111}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+/* ===== Colour tokens: change here only ===== */
+:root{--bg:#fff;--ink:#0a0a0a;--mute:#555;--line:#e2e2e2;--panel:rgba(255,255,255,.86);--edge:rgba(10,10,10,.28);--ok:#1fa35b;--max:1120px;--gut:clamp(20px,5vw,40px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body.loading{overflow:hidden;touch-action:none}
 a{color:inherit;text-decoration:none}
+img,canvas{max-width:100%}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:10px;z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;font-weight:600}
+.skip:focus{left:10px}
 canvas#bg,canvas#lap{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 canvas#bg{z-index:0}canvas#lap{z-index:2;transition:opacity 1s}
-nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:rgba(255,255,255,.25);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);transition:opacity .8s}
-nav .logo{font-weight:800}nav .logo b{background:var(--ink);color:var(--bg);padding:2px 7px;margin-right:8px}
-nav .links a{margin-left:22px;font-size:.9rem;color:var(--mute)}nav .links a:hover{color:var(--ink)}
+
+/* layout */
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
 main{position:relative;z-index:3}
-html{scroll-snap-type:y proximity}section{min-height:100vh;width:100%;padding:90px 5vw 50px;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
-.tag{font:600 .75rem monospace;letter-spacing:.15em;color:var(--mute);margin-bottom:10px}
-h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.02em;margin-bottom:24px}
-#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:none}
-.hero-in{max-width:min(900px,100%)}
-h1{font-size:clamp(2.8rem,7vw,5.5rem);line-height:1;letter-spacing:-.04em;margin:12px 0 20px}
-.btn{display:inline-block;padding:12px 24px;border:2px solid var(--ink);font-weight:600;margin:20px 12px 0 0;transition:.2s}
-.btn.f{background:var(--ink);color:var(--bg)}.btn:hover{transform:translateY(-3px)}
-.stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:34px}.stats b{display:block;font-size:1.8rem}.stats span{font-size:.8rem;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.card{background:transparent;border:1px solid rgba(10,10,10,.28);padding:26px;transition:.25s}
-.card:hover{border-color:var(--ink);transform:translateY(-4px)}
-.card h3{margin-bottom:8px}.card p{color:var(--mute);font-size:.95rem;margin-bottom:10px}
-.chip{display:inline-block;font:.75rem monospace;border:1px solid var(--ink);padding:2px 9px;margin:3px 4px 3px 0;background:transparent}
-.kicker{font:.72rem monospace;color:var(--mute);letter-spacing:.1em;margin-bottom:8px;display:block}
-.blk{background:transparent;width:100%}
-li{margin:8px 0 8px 18px}
-footer{position:relative;z-index:3;text-align:center;padding:40px;border-top:1px solid rgba(10,10,10,.2);color:var(--mute);font-size:.85rem;background:transparent;scroll-snap-align:end}
-/* hero text hidden until assembly finished */
-nav,main,footer{opacity:0;visibility:hidden;transition:opacity 1.2s}body.ready nav,body.ready main,body.ready footer{opacity:1;visibility:visible}body.loading{touch-action:none}
-#loader{position:fixed;left:0;right:0;bottom:0;z-index:10;text-align:center;padding:26px;transition:opacity .8s;pointer-events:none}
+section{padding:clamp(80px,12vw,130px) 0}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:130px;padding-bottom:90px}
+.hero-inner{max-width:860px}
+
+/* header */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:5;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+.brand-mark{background:var(--ink);color:var(--bg);padding:2px 8px;font-size:.85rem;letter-spacing:.04em}
+.nav-links{display:flex;gap:26px}
+.nav-links a{font-size:.9rem;color:var(--mute);padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav-links a:hover{color:var(--ink);border-color:var(--ink)}
+
+/* hero */
+.availability{display:inline-flex;align-items:center;gap:10px;font:600 .78rem "Space Mono",monospace;letter-spacing:.06em;color:var(--mute);border:1px solid var(--edge);background:var(--panel);padding:7px 14px;border-radius:99px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(31,163,91,.5);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(31,163,91,0)}100%{box-shadow:0 0 0 0 rgba(31,163,91,0)}}
+h1{font-size:clamp(2.7rem,7vw,5.5rem);line-height:1.02;letter-spacing:-.04em;margin:26px 0 26px}
+h1 span{color:var(--mute)}
+.hero-copy{max-width:620px;font-size:clamp(1rem,1.6vw,1.15rem);color:var(--mute)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:44px;font:.74rem "Space Mono",monospace;letter-spacing:.08em;color:var(--mute)}
+.hero-meta span:not(:last-child)::after{content:"|";margin-left:16px;color:#bbb}
+
+/* buttons */
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.button{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border:2px solid var(--ink);font-weight:600;line-height:1.2;background:var(--bg);color:var(--ink);transition:transform .2s,background .2s,color .2s}
+.button.primary{background:var(--ink);color:var(--bg)}
+.button:hover{transform:translateY(-3px)}
+.button.light:hover{background:var(--ink);color:var(--bg)}
+
+/* section heads */
+.eyebrow{font:600 .75rem "Space Mono",monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;letter-spacing:-.025em;margin-bottom:0}
+h3{font-size:1.2rem;line-height:1.3;letter-spacing:-.01em;margin-bottom:10px}
+.section-head{margin-bottom:clamp(32px,5vw,54px)}
+
+/* shared card surface */
+.skill-card,.project-card,.education-card,.extra-card,.about-aside{background:var(--panel);border:1px solid var(--edge);padding:clamp(22px,3vw,30px);transition:border-color .25s,transform .25s,opacity .7s}
+.skill-card:hover,.project-card:hover,.education-card:hover,.extra-card:hover{border-color:var(--ink)}
+.skill-card p,.project-card p,.education-card p,.extra-card p{color:var(--mute);font-size:.96rem}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,5vw,56px);align-items:start}
+.about-copy p{color:var(--mute);margin-bottom:18px;max-width:62ch}
+.about-aside p{color:var(--mute);font-size:.95rem;margin-bottom:16px}
+.about-aside p:last-child{margin-bottom:0}
+.about-aside strong{color:var(--ink)}
+
+/* grids */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.education-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:24px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-block;font:.75rem "Space Mono",monospace;border:1px solid var(--ink);padding:3px 11px;background:transparent}
+
+/* projects */
+.project-card{display:flex;flex-direction:column}
+.project-top{margin-bottom:14px}
+.project-type{font:.72rem "Space Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.project-card h3{font-size:1.4rem}
+.project-card .chips{margin-bottom:6px}
+.project-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto;padding-top:24px}
+.project-links a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border:2px solid var(--ink);font-size:.9rem;font-weight:600;line-height:1.2;background:var(--bg);color:var(--ink);transition:transform .2s,background .2s,color .2s}
+.project-links a.live{background:var(--ink);color:var(--bg)}
+.project-links a:hover{transform:translateY(-2px)}
+.project-links a:not(.live):hover{background:var(--ink);color:var(--bg)}
+.project-card .restricted{flex-basis:100%;font-size:.82rem;color:var(--mute);border-left:3px solid var(--line);padding-left:12px}
+
+/* education */
+.education-card .eyebrow{margin-bottom:14px}
+
+/* contact */
+.contact-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:36px}
+.contact-inner p{color:var(--mute);max-width:46ch;margin-top:16px}
+.contact-inner .actions{margin-top:0}
+
+/* footer */
+footer{position:relative;z-index:3;border-top:1px solid var(--edge);color:var(--mute);font-size:.85rem;background:var(--panel);padding:30px 0}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+.footer-inner span:first-child{font-weight:700;letter-spacing:.06em;color:var(--ink)}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease,border-color .25s}
+.reveal.in-view{opacity:1;transform:none}
+.reveal.in-view.skill-card:hover,.reveal.in-view.project-card:hover,.reveal.in-view.education-card:hover,.reveal.in-view.extra-card:hover{transform:translateY(-4px)}
+
+/* intro overlay: page hidden until the laptop sequence finishes */
+.site-header,main,footer{opacity:0;visibility:hidden;transition:opacity 1.2s}
+body.ready .site-header,body.ready main,body.ready footer{opacity:1;visibility:visible}
+#loader{position:fixed;left:0;right:0;bottom:0;z-index:10;text-align:center;padding:26px 16px;transition:opacity .8s;pointer-events:none}
 #loader.done{opacity:0}
-#lt{font:700 .85rem 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase}
+#lt{font:700 .85rem "Space Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
 #bar{width:min(380px,70vw);height:3px;background:var(--line);margin:12px auto 0}#bar i{display:block;height:100%;width:0;background:var(--ink)}
-#skip{pointer-events:auto;position:fixed;top:18px;right:5vw;z-index:11;font:.75rem monospace;border:1px solid var(--ink);background:var(--bg);padding:6px 12px;cursor:pointer}
+#skip{pointer-events:auto;position:fixed;top:18px;right:var(--gut);z-index:11;font:.75rem "Space Mono",monospace;border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 14px;cursor:pointer}
+#skip:hover{background:var(--ink);color:var(--bg)}
 body.ready #skip{display:none}
-@media(max-width:800px){nav .links{display:none}}
+
+/* responsive */
+@media(max-width:800px){
+  .about-grid{grid-template-columns:1fr}
+  .nav-links{gap:14px}
+  .nav-links a{font-size:.8rem}
+  .contact-inner{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:560px){
+  .brand span:last-child{display:none}
+  .nav{height:60px}
+  .nav-links{gap:12px;overflow-x:auto;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .hero{padding-top:110px}
+  .button{padding:12px 20px}
+  .hero-meta span:not(:last-child)::after{display:none}
+  .hero-meta{flex-direction:column;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"></head>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"></head>
 <body class="loading">
+<noscript><style>.site-header,main,footer{opacity:1!important;visibility:visible!important}#loader,#skip,canvas{display:none!important}body.loading{overflow:auto}.reveal{opacity:1}</style></noscript>
+<a class="skip" href="#main">Skip to content</a>
 <canvas id="bg"></canvas><canvas id="lap"></canvas>
-<button id="skip">SKIP ▸</button>
+<button id="skip" type="button" aria-label="Skip intro animation">SKIP ▸</button>
 <div id="loader"><div id="lt">Initialising chassis...</div><div id="bar"><i></i></div></div>
 
-<nav><a class="logo" href="#hero"><b>HD</b>Harshil Dyavathi</a>
-<div class="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#experience">Education</a><a href="#contact">Connect</a></div></nav>
+<header class="site-header"><div class="wrap nav">
+    <a class="brand" href="#hero" aria-label="Harshil Dyavathi home"><span class="brand-mark">HD</span><span>Harshil Dyavathi</span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+  </div></header>
 
-<main>
-<section id="hero"><div class="hero-in">
-<div class="tag">// ARTIFICIAL INTELLIGENCE &amp; MACHINE LEARNING</div>
-<h1>Harshil<br>Dyavathi.</h1>
-<p style="color:var(--mute)">Aspiring Artificial Intelligence &amp; Machine Learning professional with foundational knowledge of Python and machine learning concepts. Committed to developing innovative solutions through practical projects and continuous learning.</p>
-<a class="btn f" href="#work">Explore Projects</a><a class="btn" href="#contact">Get in Touch</a>
-<div class="stats"><div><b>3+</b><span>Key Projects Built</span></div><div><b>AIML</b><span>Specialization Track</span></div><div><b>100%</b><span>High School Score</span></div><div><b>4</b><span>Languages Known</span></div></div>
-</div></section>
+<main id="main">
+    <section class="hero wrap" id="hero"><div class="hero-inner">
+      <div class="availability"><span class="dot" aria-hidden="true"></span> AI &amp; ML Engineering Student · Hyderabad, India</div>
+      <h1>Building useful<br><span>things with code.</span></h1>
+      <p class="hero-copy">I’m Harshil, an Artificial Intelligence &amp; Machine Learning engineering student interested in Python, web development, and computer vision. I learn by building and iterating on practical projects.</p>
+      <div class="actions"><a class="button primary" href="#projects">Explore projects <span class="arrow" aria-hidden="true">↘</span></a><a class="button light" href="mailto:dyavathiharshil07@gmail.com">Contact me <span class="arrow" aria-hidden="true">↗</span></a></div>
+      <div class="hero-meta"><span>BE · AI &amp; ML</span><span>Methodist College of Engineering</span><span>Expected 2027</span><span>Open to internship</span></div>
+    </div></section>
 
-<section id="about"><div class="blk"><div class="tag">01 // PROFILE</div><h2>Professional Overview.</h2>
-<p style="max-width:1000px">Strong problem-solving, analytical, and communication skills, with quick adaptability to new technologies. Seeking internships to apply technical expertise and advance in AI and software development.</p><br>
-<p style="max-width:1000px">Committed to building scalable software that bridges intelligent backend architectures with responsive frontend interfaces and real-time computer vision.</p>
-<h3 style="margin-top:28px">Behavioral Strengths</h3><ul>
-<li><b>Problem Solving:</b> Structured debugging and root-cause algorithmic optimization.</li>
-<li><b>Analytical Thinking:</b> Systematic evaluation of system pipelines and architectures.</li>
-<li><b>Team Collaboration:</b> Clear cross-functional technical communication.</li>
-<li><b>Communication Skills:</b> Technical documentation and collaborative planning.</li></ul></div></section>
+    <section id="about"><div class="wrap"><div class="section-head"><div class="eyebrow">01 / About</div><h2>Curious by nature.<br>Practical by habit.</h2></div>
+      <div class="about-grid"><div class="about-copy"><p>I’m pursuing a Bachelor of Engineering in Artificial Intelligence &amp; Machine Learning at Methodist College of Engineering and Technology in Hyderabad. I enjoy taking an idea from a rough sketch to a working application.</p><p>My projects span a point-of-sale workflow, a health tracking experience, and real-time computer vision. I’m currently looking for an internship where I can contribute, learn from an engineering team, and strengthen my fundamentals.</p></div><aside class="about-aside"><p><strong>What I bring</strong></p><p>Python and JavaScript foundations, hands-on project work, careful problem solving, and a willingness to learn unfamiliar tools.</p><p><strong>Interests</strong><br>Applied AI, software engineering, computer vision, and thoughtful product design.</p></aside></div>
+    </div></section>
 
-<section id="skills"><div class="tag">02 // ARSENAL</div><h2>Technical Skills &amp; Stack.</h2><div class="grid">
-<div class="card"><h3>Languages</h3><span class="chip">Python 3.11</span><span class="chip">JavaScript</span><span class="chip">HTML5</span><span class="chip">CSS3</span></div>
-<div class="card"><h3>Frameworks &amp; Web</h3><span class="chip">Node.js</span><span class="chip">Three.js</span><span class="chip">Firebase</span><span class="chip">Chart.js</span></div>
-<div class="card"><h3>AI &amp; Computer Vision</h3><span class="chip">Machine Learning</span><span class="chip">Real-Time Detection</span><span class="chip">Face Recognition</span><span class="chip">Gemini AI API</span></div></div></section>
+    <section id="skills"><div class="wrap"><div class="section-head"><div class="eyebrow">02 / Skills</div><h2>Tools I’m learning<br>and building with.</h2></div>
+      <div class="skills-grid">
+        <article class="skill-card"><h3>Programming</h3><div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div></article>
+        <article class="skill-card"><h3>Web &amp; Data</h3><div class="chips"><span class="chip">Node.js</span><span class="chip">Firebase</span><span class="chip">Chart.js</span><span class="chip">Three.js</span></div></article>
+        <article class="skill-card"><h3>AI &amp; Vision</h3><div class="chips"><span class="chip">Machine Learning</span><span class="chip">OpenCV</span><span class="chip">Computer Vision</span><span class="chip">Gemini API</span></div></article>
+      </div>
+    </div></section>
 
-<section id="work"><div class="tag">03 // PROJECT EXPERIENCE</div><h2>Featured Systems.</h2><div class="grid">
-<div class="card"><span class="kicker">Full-Stack Web App</span><h3>1. mPOS (Mobile Point of Sale)</h3><p>Built a web-app used for flexible handling of order taking and billing at restaurants. Implemented user authentication and an interactive dashboard.</p><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Node.js</span><span class="chip">JavaScript</span><p style="margin-top:10px"><b>Future Enhancements:</b> Automating order taking, payment gateway integration, reducing complexity of tallying daily revenue.</p><a class="btn f" href="https://m-pos-gamma.vercel.app/" target="_blank">Launch Live App</a></div>
-<div class="card"><span class="kicker">AI + HealthTech</span><h3>2. Lunara — The Moon Within You</h3><p>Built a web-app for women to track their menstrual cycle with additional info about their daily insights based on their inputs. Designed an intuitive user interface for easy status monitoring.</p><span class="chip">Three.js</span><span class="chip">Chart.js</span><span class="chip">Gemini AI API</span><span class="chip">Firebase</span><p style="margin-top:10px"><b>Architecture:</b> Three.js 3D dynamics, Gemini AI integration, and Firebase authentication &amp; data storage.</p><a class="btn f" href="https://lunara-weeb.vercel.app/" target="_blank">Launch Live App</a></div>
-<div class="card"><span class="kicker">Computer Vision</span><h3>3. Real-Time Face Detection</h3><p>Developed an application that detects human faces in video camera streams and recognizes individuals in real time.</p><span class="chip">Python 3.11</span><span class="chip">OpenCV</span><p style="margin-top:10px"><b>Future Enhancement:</b> Integrating with a large-scale database to solve real-time issues.</p><span class="chip">Database Hook Ongoing</span></div></div></section>
+    <section class="projects" id="projects"><div class="wrap"><div class="section-head"><div class="eyebrow">03 / Selected work</div><h2>Projects built to<br>solve real problems.</h2></div>
+      <div class="project-grid">
+        <article class="project-card"><div class="project-top"><span class="project-type">Full-stack · Point of sale</span></div><h3>mPOS</h3><p>A point-of-sale web app for restaurant order taking and billing, with authentication and an interactive dashboard.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">HTML</span><span class="chip">CSS</span></div><div class="project-links"><a class="live" href="https://m-pos-gamma.vercel.app/" target="_blank" rel="noopener noreferrer">Open live app ↗</a><a href="https://github.com/Harshil0718/mPOS" target="_blank" rel="noopener noreferrer">View source ↗</a><span class="restricted">The live demo requires an access code. Contact me to request access.</span></div></article>
+        <article class="project-card"><div class="project-top"><span class="project-type">HealthTech · Web app</span></div><h3>Lunara — The Moon Within You</h3><p>A menstrual cycle tracking experience with personal insights and visual status monitoring. Built with an emphasis on an approachable interface.</p><div class="chips"><span class="chip">Three.js</span><span class="chip">Chart.js</span><span class="chip">Firebase</span><span class="chip">Gemini API</span></div><div class="project-links"><a class="live" href="https://lunara-weeb.vercel.app/" target="_blank" rel="noopener noreferrer">Open live app ↗</a><a href="mailto:dyavathiharshil07@gmail.com?subject=Lunara%20project%20source">Ask me about the source ↗</a></div></article>
+        <article class="project-card"><div class="project-top"><span class="project-type">Computer vision · Python</span></div><h3>Real-time face detection</h3><p>A Python and OpenCV prototype that detects faces in a live camera stream. Further identity recognition and database integration remain in progress.</p><div class="chips"><span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">Computer Vision</span></div><div class="project-links"><a href="https://github.com/Harshil0718" target="_blank" rel="noopener noreferrer">Explore my GitHub ↗</a><span class="restricted">Source repository for this prototype is not currently listed publicly.</span></div></article>
+        <article class="project-card"><div class="project-top"><span class="project-type">Embedded · Arduino</span></div><h3>OLED animation</h3><p>An Arduino project exploring animation on a small OLED display, extending my work beyond web applications.</p><div class="chips"><span class="chip">Arduino</span><span class="chip">OLED</span><span class="chip">Embedded systems</span></div><div class="project-links"><a href="https://github.com/Harshil0718/OLED-animation" target="_blank" rel="noopener noreferrer">View source ↗</a></div></article>
+      </div>
+    </div></section>
 
-<section id="experience"><div class="blk"><div class="tag">04 // EDUCATION</div><h2>Academic Timeline.</h2><div class="grid">
-<div class="card"><span class="kicker">Expected 07/2027 · Grade: 70%</span><h4>Bachelor of Engineering — Artificial Intelligence &amp; Machine Learning</h4><p>Methodist College of Engineering and Technology, Hyderabad, India</p></div>
-<div class="card"><span class="kicker">Intermediate Higher Secondary · Score: 82.9%</span><h4>Govt Junior College</h4><p>Makloor, Nizamabad, India</p></div>
-<div class="card"><span class="kicker">Secondary School Certificate (SSC) · Score: 100%</span><h4>St. Francis De Sales High School</h4><p>Nizamabad, India</p></div></div><br>
-<div class="grid"><div class="card"><span class="kicker">// INTERESTS</span><h3>Domain Focus</h3><p>AI &amp; Machine Learning, Python Programming, Ethical Hacking, Cyber Security, Business Analysis, Stock Market, Current Affairs, Business &amp; Marketing.</p></div>
-<div class="card"><span class="kicker">// PERSONAL</span><h3>Beyond Code</h3><p>Motorcycle Touring, Cinematography, Still Photography, Gaming, Sports &amp; Fitness, Music, Watching Movies.</p>
-<span class="chip">Telugu (C2)</span><span class="chip">Hindi (B2)</span><span class="chip">English (B2)</span><span class="chip">German (A2)</span></div></div></div></section>
+    <section id="education"><div class="wrap"><div class="section-head"><div class="eyebrow">04 / Education</div><h2>Learning the foundations<br>for what comes next.</h2></div>
+      <div class="education-grid">
+        <article class="education-card"><div class="eyebrow">Expected July 2027 · Current score 70%</div><h3>Bachelor of Engineering<br>Artificial Intelligence &amp; Machine Learning</h3><p>Methodist College of Engineering and Technology<br>Hyderabad, India</p></article>
+        <article class="education-card"><div class="eyebrow">Intermediate · 82.9%</div><h3>Government Junior College</h3><p>Makloor, Nizamabad, India</p></article>
+        <article class="education-card"><div class="eyebrow">SSC · 100%</div><h3>St. Francis De Sales High School</h3><p>Nizamabad, India</p></article>
+      </div>
+      <div class="extras"><article class="extra-card"><h3>Languages</h3><p>Telugu (C2) · Hindi (B2) · English (B2) · German (A2)</p></article><article class="extra-card"><h3>Beyond the screen</h3><p>Motorcycle touring, photography, cinematography, sports, and music.</p></article></div>
+    </div></section>
 
-<section id="contact"><div class="blk"><div class="tag">05 // CONNECT</div><h2>Let’s build something impactful.</h2>
-<p>Seeking internships to apply technical expertise and advance in AI and software development.</p>
-<a class="btn f" href="mailto:dyavathiharshil07@gmail.com">dyavathiharshil07@gmail.com</a><a class="btn" href="tel:+917386425266">+91 7386425266</a><a class="btn" href="https://linkedin.com/in/harshil-dyavathi-93983628b" target="_blank">Harshil Dyavathi</a></div></section>
-</main>
-<footer>HARSHIL DYAVATHI<br>© 2026 Harshil Dyavathi. All rights reserved.</footer>
+    <section class="contact" id="contact"><div class="wrap contact-inner"><div><div class="eyebrow">05 / Contact</div><h2>Let’s make something useful.</h2><p>Interested in an AI, software, or computer vision internship? I’d be glad to hear from you.</p></div><div class="actions"><a class="button primary" href="mailto:dyavathiharshil07@gmail.com">Email me ↗</a><a class="button light" href="https://github.com/Harshil0718" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="button light" href="https://linkedin.com/in/harshil-dyavathi-93983628b" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></section>
+  </main>
+<footer class="footer"><div class="wrap footer-inner"><span>HARSHIL DYAVATHI</span><span>© <span id="year">2026</span> · Built with HTML, CSS &amp; JavaScript</span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+(function(){var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
+if(typeof THREE==='undefined'){document.body.classList.remove('loading');document.body.classList.add('ready');
+['loader','skip','bg','lap'].forEach(function(i){var e=document.getElementById(i);if(e)e.style.display='none'});
+document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in-view')});}})();
+</script>
+<script>
+if(typeof THREE==='undefined'){throw new Error('three.js unavailable: showing static page')}
 const $=s=>document.querySelector(s),mob=()=>innerWidth<800,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 let mx=0,my=0,now=0,stage=0,pulse={t:-99,x:0,y:0},z=0,zt=0,ty=0,typed=0,txt='';
 /* stages: 0 build · 1 typing intro · 2 wait for Enter · 3 typing welcome · 4 scroll-zoom · 5 home */
@@ -198,7 +317,8 @@ const cam=new THREE.Mesh(new THREE.CircleGeometry(.025,16),new THREE.MeshBasicMa
 const logo=new THREE.Mesh(new THREE.CircleGeometry(.12,32),new THREE.MeshStandardMaterial({color:0x888888,metalness:1,roughness:.15,emissive:0x555555}));logo.rotation.y=Math.PI;logo.position.set(0,1.05,-.002);lid.add(logo);
 lid.rotation.x=-.3;piv.add(lid);part('Fastening hinge & display panel',piv,[0,2,-4],2.2);
 
-const intro1="Hi Welcome,\nThis is Harshil's Portfolio.\nClick Enter",intro2="HARSHIL\nWELCOMES YOU\nScroll down ↓";
+const intro1="HI, WELCOME.\nI'M HARSHIL DYAVATHI.\nEXPLORE MY WORK.";
+const intro2="HARSHIL DYAVATHI\nAI & ML ENGINEERING\nSCROLL TO EXPLORE ↓";
 const mono='52px "Space Mono","Courier New",monospace',big='800 90px Orbitron,Arial,sans-serif';
 const ST=[[{f:'700 '+mono,c:'#fff',a:'left',y:280,h:44},{f:'700 '+mono,c:'#fff',a:'left',y:380,h:44},{f:'700 '+mono,c:'#9aa0aa',a:'left',y:480,h:44}],
  [{f:big,c:'#fff',a:'center',y:340,h:78},{f:big,c:'#fff',a:'center',y:470,h:78},{f:'400 36px "Space Mono",monospace',c:'#bbb',a:'center',y:640,h:30}]];
@@ -209,7 +329,7 @@ function drawScreen(){x.drawImage(wall,0,0);const ls=txt.slice(0,Math.floor(type
  stex.needsUpdate=true;}
 
 /* ---- timeline: ~15 s intro ---- */
-const GAP=1.55,T_TOTAL=15,ease=t=>1-Math.pow(1-t,3),LT=$('#lt'),BAR=$('#bar i');
+const GAP=1.25,T_TOTAL=12,ease=t=>{t=clamp(t);return t*t*t*(t*(t*6-15)+10)},LT=$('#lt'),BAR=$('#bar i');
 function layout(){const w=innerWidth,h=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();
  bgR.setPixelRatio(Math.min(devicePixelRatio,1.5));bgR.setSize(w,h,false);bgC.aspect=w/h;bgC.updateProjectionMatrix();}
 addEventListener('resize',layout);layout();
@@ -231,10 +351,15 @@ function frame(ms){requestAnimationFrame(frame);const t=ms/1000,dt=Math.min(t-la
  /* camera: slow orbit while building -> settle front -> zoom into screen */
  const k=ease(clamp((el-12)/3)),ang=.9-Math.min(el,15)*.05+mx*.1*(1-z),dist=mob()?11:8.5,scl=mob()?.8:1;rig.scale.setScalar(scl);
  const pos=new THREE.Vector3(Math.sin(ang)*dist,4.5-Math.min(el,15)*.1-my*.3,Math.cos(ang)*dist).lerp(pS,k),look=lookA.clone();
- if(stage===4){z+=(zt-z)*.08;}
+ if(stage===4){z+=(zt-z)*(1-Math.exp(-dt*5.2));}
  if(z>0){const zE=z*z*(3-2*z);scr.getWorldPosition(sp);scr.getWorldQuaternion(q);sn.set(0,0,1).applyQuaternion(q);
   pos.lerp(sp.clone().addScaledVector(sn,2.75*scl),zE);look.lerp(sp,zE);
   if(z>.995&&zt>.99)enterHome();}
  C.position.copy(pos);C.lookAt(look);R.render(S,C);}
+
+const revealNodes=document.querySelectorAll('.section-head,.about-grid,.skill-card,.project-card,.education-card,.extra-card');
+revealNodes.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4)*70+'ms'});
+if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');const el=entry.target;setTimeout(()=>{el.style.transitionDelay=''},1000);revealObserver.unobserve(el)}}),{threshold:.12});revealNodes.forEach(el=>revealObserver.observe(el))}else revealNodes.forEach(el=>el.classList.add('in-view'));
+
 requestAnimationFrame(frame);
 </script></body></html>
